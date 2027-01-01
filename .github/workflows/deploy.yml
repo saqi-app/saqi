@@ -30,7 +30,7 @@ jobs:
         working-directory: typescript
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2 # v2.22.2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -45,7 +45,7 @@ jobs:
         run: bash ../.github/scripts/verify-production-ref.sh
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: typescript/.nvmrc
 
@@ -69,7 +69,7 @@ jobs:
           path: typescript/.yarn/cache
           key: ${{ steps.yarn-cache.outputs.cache-primary-key }}
 
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.5'
       - name: Materialize the pinned ESLint preset
